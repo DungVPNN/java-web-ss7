@@ -1,0 +1,17 @@
+Vi phạm nguyên tắc DRY (Don't Repeat Yourself): Việc copy-paste cùng một đoạn code tạo danh sách categories ở 3 hàm khác nhau khiến mã nguồn bị dư thừa.
+
+Rủi ro bảo trì:
+
+Khó chỉnh sửa: Nếu cần thêm nhóm "Combo" hoặc đổi tên "Món chính" thành "Món đặc sắc", bạn phải đi sửa thủ công ở tất cả các hàm. Chỉ cần quên một chỗ là dữ liệu giữa các trang sẽ không đồng bộ.
+
+Làm nhiễu Controller: Controller bị phình to bởi những đoạn code "phụ trợ", làm mất đi sự tập trung vào logic xử lý chính của từng API.
+
+
+
+Phần 2: Thực thi (Sửa lỗi với @ModelAttribute)
+Mình dùng @ModelAttribute ở cấp độ phương thức để "gom" code
+về một mối. Phương thức này sẽ tự động chạy trước các hàm @GetMapping và đẩy dữ liệu vào Model.
+
+
+
+

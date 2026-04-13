@@ -1,0 +1,28 @@
+1. Phân tích lỗi
+Lỗi null tên cửa hàng: Do không khớp tên biến. Trong Model đặt là name, nhưng HTML đặt name="restaurantName". Spring không tìm thấy trường tương ứng để đổ dữ liệu vào.
+
+Lỗi Checkbox active: * Sai tên: HTML đặt name="active" nhưng lại gán giá trị value="MỞ_CỬA" (chuỗi String), trong khi Model cần kiểu boolean (true/false).
+
+Đặc tính HTML: Nếu không tích checkbox, trình duyệt không gửi dữ liệu lên, dẫn đến Backend không nhận được trạng thái "Đóng cửa".
+
+2. Cách khắc phục
+Cách 1: Sửa HTML thuần (Quick Fix)
+Thay đổi thuộc tính name cho khớp chính xác với Model:
+
+Đổi name="restaurantName" thành name="name".
+
+Đổi name="phone" thành name="phone" (khớp với Model).
+
+Đổi value="MỞ_CỬA" thành value="true".
+
+Cách 2: Dùng Thymeleaf (Khuyên dùng)
+Sử dụng cú pháp th:field để Spring tự động xử lý mapping và giá trị mặc định cho checkbox:
+
+HTML
+<form th:action="@{/merchant/update-profile}" th:object="${restaurantProfile}" method="POST">
+    <input type="text" th:field="*{name}" />
+    <input type="text" th:field="*{phone}" />
+    <input type="checkbox" th:field="*{active}" />
+    <button type="submit">Lưu</button>
+</form>
+suy ra : Để Data Binding chạy đúng, Name của thẻ Input phải trùng khớp với Name của thuộc tính trong Class Java.
